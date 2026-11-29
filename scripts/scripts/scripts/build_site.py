@@ -1,0 +1,21 @@
+"""Build the website into site/: the game page, the player list, and every puzzle up to tomorrow."""
+import json, os, sys, shutil, datetime
+sys.path.insert(0, os.path.dirname(__file__))
+from common import today_et
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, 'site')
+os.makedirs(SITE, exist_ok=True)
+P = json.load(open(os.path.join(ROOT, 'data', 'players.json'), encoding='utf-8'))
+meta = json.load(open(os.path.join(ROOT, 'data', 'meta.json'), encoding='utf-8'))
+puzzles = json.load(open(os.path.join(ROOT, 'data', 'puzzles.json'), encoding='utf-8'))
+last = (today_et() + datetime.timedelta(days=1)).isoformat()
+P.sort(key=lambda p: -p['gp'])
+json.dump({'updated': meta['updated'], 'players': [[p['id'], p['name'], p['pos'], p['from'], p['to'], p['gp']] for p in P]},
+          open(os.path.join(SITE, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump([{'date': p['date'], 'n': p['n'], 'prompts': [{'text': q['text'], 'valid': q['valid']} for q in p['prompts']]}
+           for p in puzzles if p['date'] <= last],
+          open(os.path.join(SITE, 'puzzles.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+shutil.copy(os.path.join(ROOT, 'web', 'index.html'), os.path.join(SITE, 'index.html'))
+open(os.path.join(SITE, '.nojekyll'), 'w').close()
+print(f'Built site/ with {len(P)} players and {sum(p["date"] <= last for p in puzzles)} puzzles.')
