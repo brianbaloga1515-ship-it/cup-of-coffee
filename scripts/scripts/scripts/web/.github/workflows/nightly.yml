@@ -1,0 +1,58 @@
+name: Nightly refresh
+
+on:
+  schedule:
+    - cron: '17 8 * * *'   # 3:17 AM Eastern (4:17 AM during daylight time), after the night's games are final
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+    inputs:
+      full:
+        description: 'Re-download every player in NHL history (about an hour)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh player stats from the NHL
+        run: python scripts/refresh.py ${{ inputs.full && '--all' || '' }}
+
+      - name: Make today's and tomorrow's puzzles
+        run: python scripts/puzzles.py
+
+      - name: Build the website
+        run: python scripts/build_site.py
+
+      - name: Save updated data to the repository
+        run: |
+          git config user.name "cup-of-coffee-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Nightly refresh $(date -u +%Y-%m-%d)"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
