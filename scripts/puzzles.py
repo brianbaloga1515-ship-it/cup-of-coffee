@@ -1,8 +1,9 @@
 """Make the daily puzzles: makes sure puzzles for today and the next two days exist in data/puzzles.json.
 
-Each puzzle is 5 prompts, easy to hard. Every prompt is checked against the data (15-400 valid answers and a real
-spread of career games). A puzzle's answers and games-played numbers are frozen when it is made, so a puzzle never
-changes after it goes out. Prompts used in the last 120 puzzles are not reused.
+Each puzzle is 5 prompts, easy to hard. Answers are scored by games played with the team in the prompt (for "both
+teams" prompts, whichever of the two he played fewer games for); prompts with no team use career games. Every prompt
+is checked against the data (15-400 valid answers and a real spread of games). A puzzle's answers and numbers are frozen
+when it is made, so a puzzle never changes after it goes out. Prompts used in the last 120 puzzles are not reused.
 """
 import json, os, sys, random, datetime, collections
 sys.path.insert(0, os.path.dirname(__file__))
@@ -32,7 +33,14 @@ L = lambda t: LBL.get(t, t)
 art = lambda w: 'An' if w[0] in 'AEIOU' else 'A'
 
 
-def candidates(P, day):
+TEAMLESS = {'draft', 'debut', 'special'}   # prompts with no team are scored by career games
+
+
+def short(t):
+    return L(t).replace('original ', '')
+
+
+def candidates(P, day, filtered=True):
     start = season_start(day)
     teams = sorted({t for p in P for t in p['teams']})
     C = []
@@ -40,8 +48,16 @@ def candidates(P, day):
     def add(spec, text, pool, kind, ts):
         if not pool:
             return
-        g = sorted(p['gp'] for p in pool)
-        C.append(dict(spec=spec, text=text, pool=pool, n=len(g), u20=sum(x <= 20 for x in g), mx=g[-1], kind=kind, teams=ts))
+        if kind in TEAMLESS:
+            score, label = (lambda p: p['gp']), 'career GP'
+        elif kind == 'both':
+            score = lambda p, a=ts[0], b=ts[1]: min(p['teams'][a]['gp'], p['teams'][b]['gp'])
+            label = f'GP with the {short(ts[0])} or {short(ts[1])}, whichever is fewer'
+        else:
+            score, label = (lambda p, a=ts[0]: p['teams'][a]['gp']), f'GP with the {short(ts[0])}'
+        g = sorted(score(p) for p in pool)
+        C.append(dict(spec=spec, text=text, pool=pool, score=score, label=label, n=len(g),
+                      u20=sum(x <= 20 for x in g), mx=g[-1], kind=kind, teams=ts))
 
     for a in teams:
         pl = [p for p in P if a in p['teams']]
@@ -70,7 +86,9 @@ def candidates(P, day):
                 [p for p in P if a in p['teams'] and p['country'] == 'USA' and p['prov'] == s], 'state', [a])
     add('rgoalie', 'A goalie who catches with his right hand', [p for p in P if p['pos'] == 'G' and p['shoots'] == 'R'], 'special', [])
     add(f'debut{start}', f'Made his NHL debut this season ({season_label(start)})', [p for p in P if p['from'] == start + 1], 'debut', [])
-    return [c for c in C if 15 <= c['n'] <= 400 and ((c['u20'] >= 2 and c['mx'] >= 300) or c['kind'] in ('debut', 'special'))]
+    if not filtered:
+        return C
+    return [c for c in C if 15 <= c['n'] <= 400 and ((c['u20'] >= 2 and c['mx'] >= 150) or c['kind'] in ('debut', 'special'))]
 
 
 SLOTS = [
@@ -96,7 +114,11 @@ def make(C, day, recent_specs):
                    [c for c in C if fits(c) and c['spec'] not in used]
             c = min(pool, key=lambda c: (recent_specs.get(c['spec'], -1), rng.random()))
         out.append(c); teams |= set(c['teams']); kinds.add(c['kind'])
-    return [{'spec': c['spec'], 'text': c['text'], 'valid': sorted([p['id'], p['gp']] for p in c['pool'])} for c in out]
+    return [prompt(c) for c in out]
+
+
+def prompt(c):
+    return {'spec': c['spec'], 'text': c['text'], 'label': c['label'], 'valid': sorted([p['id'], c['score'](p)] for p in c['pool'])}
 
 
 def main():
@@ -105,6 +127,13 @@ def main():
     have = {p['date'] for p in puzzles}
     today = today_et()
     C = None
+    # Puzzles made under the old career-games scoring that haven't gone live yet: rescore them (same prompts).
+    old = [p for p in puzzles if p['date'] > today.isoformat() and any('label' not in q for q in p['prompts'])]
+    if old:
+        allc = {c['spec']: c for c in candidates(P, today, filtered=False)}
+        for p in old:
+            p['prompts'] = [prompt(allc[q['spec']]) if q['spec'] in allc else q for q in p['prompts']]
+            print(f"Rescored puzzle for {p['date']} by games with the team")
     for day in (today + datetime.timedelta(days=k) for k in range(3)):
         if day.isoformat() in have:
             continue
