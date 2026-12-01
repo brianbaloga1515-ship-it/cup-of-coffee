@@ -1,4 +1,4 @@
-"""Make the daily puzzles: makes sure today's and tomorrow's puzzles exist in data/puzzles.json.
+"""Make the daily puzzles: makes sure puzzles for today and the next two days exist in data/puzzles.json.
 
 Each puzzle is 5 prompts, easy to hard. Every prompt is checked against the data (15-400 valid answers and a real
 spread of career games). A puzzle's answers and games-played numbers are frozen when it is made, so a puzzle never
@@ -105,7 +105,7 @@ def main():
     have = {p['date'] for p in puzzles}
     today = today_et()
     C = None
-    for day in (today, today + datetime.timedelta(days=1)):
+    for day in (today + datetime.timedelta(days=k) for k in range(3)):
         if day.isoformat() in have:
             continue
         C = C or candidates(P, day)
