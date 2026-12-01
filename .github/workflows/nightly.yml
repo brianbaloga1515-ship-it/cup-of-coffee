@@ -2,7 +2,8 @@ name: Nightly refresh
 
 on:
   schedule:
-    - cron: '17 8 * * *'   # 3:17 AM Eastern (4:17 AM during daylight time), after the night's games are final
+    - cron: '17 8 * * *'    # 3:17 AM Eastern (4:17 AM in summer), after the night's games are final
+    - cron: '43 18 * * *'   # 1:43 PM Eastern backup run, in case the night run is late or fails
   workflow_dispatch:         # lets you run it by hand from the Actions tab
     inputs:
       full:
@@ -11,6 +12,7 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -36,7 +38,7 @@ jobs:
       - name: Refresh player stats from the NHL
         run: python scripts/refresh.py ${{ inputs.full && '--all' || '' }}
 
-      - name: Make today's and tomorrow's puzzles
+      - name: Make puzzles for today and the next two days
         run: python scripts/puzzles.py
 
       - name: Build the website
@@ -51,7 +53,7 @@ jobs:
           git push
 
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
