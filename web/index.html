@@ -5,76 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cup of Coffee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Saira+Condensed:wght@600;800&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-/* VOICE: arena PA at a weeknight game - quick, a little cheeky, never cluttered.
-   IDEA: the rink itself - ice sheet, red/blue lines, an arena scoreboard clock.
-   PICTURE: the prompt card is the scoreboard: LED clock, prompt, answer box.
-   COLOUR+TYPE: ice white / boards navy / goal-light red, blue-line accent; Saira Condensed jersey lettering + Inter.
-   LAYOUT: one centred column (max 760px); scoreboard on top, reveal below, stacks naturally on phones. */
+/* VOICE: arena PA on a weeknight - quick, a little cheeky, never cluttered.
+   IDEA: a night at the rink - the ice sheet, the boards, the jersey, the scoreboard, a game ticket.
+   PICTURE: the prompt sits on an arena scoreboard above a board-framed card; deep cuts flash the goal light.
+   COLOUR+TYPE: ice white, jersey navy, goal-light red, blue-line blue, kickplate yellow; Graduate (jersey lettering), Saira Condensed, Inter, LED mono.
+   LAYOUT: one centred column (max 760px) skating down the ice; stacks naturally on phones. */
 :root{color-scheme:light dark;
---bg:light-dark(#eef4f7,#08182b);--ice:light-dark(#ffffff,#0f2440);--ink:light-dark(#0b2340,#e7f0f6);--mute:light-dark(#4d6178,#9fb3c8);
---line:light-dark(#d3e0e8,#1f3a5c);--red:#d7262f;--blue:light-dark(#1f5fbf,#5b9cff);--board:#0b2340;--led:#ff4b3e;
+--bg:light-dark(#eef5f9,#071526);--ice:light-dark(#ffffff,#0e2138);--ink:light-dark(#0b2340,#e7f0f6);--mute:light-dark(#4d6178,#9fb3c8);
+--line:light-dark(#d6e2ea,#1f3a5c);--red:#d7262f;--blue:light-dark(#1f5fbf,#5b9cff);--navy:#0b2340;--led:#ff4b3e;--kick:#f2c200;
+--rl:light-dark(rgba(215,38,47,.16),rgba(255,90,90,.13));--bl:light-dark(rgba(31,95,191,.14),rgba(91,156,255,.12));
 --t1:light-dark(#0f7a4a,#3fd08c);--t2:light-dark(#b07a00,#f2c14e);--t3:light-dark(#c4561a,#ff8a4c);--t0:light-dark(#8a97a6,#53657a);--deep:#6b3f1f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;
-background-image:linear-gradient(90deg,transparent calc(50% - 2px),color-mix(in srgb,var(--red) 22%,transparent) calc(50% - 2px),color-mix(in srgb,var(--red) 22%,transparent) calc(50% + 2px),transparent calc(50% + 2px));background-attachment:fixed}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-attachment:fixed;
+background-image:
+ radial-gradient(circle at 50% 50%,var(--bl) 0 5px,transparent 6px),
+ radial-gradient(circle at 50% 50%,transparent 128px,var(--bl) 129px 133px,transparent 134px),
+ linear-gradient(transparent calc(50% - 3px),var(--rl) calc(50% - 3px) calc(50% + 3px),transparent calc(50% + 3px)),
+ linear-gradient(transparent calc(18% - 6px),var(--bl) calc(18% - 6px) calc(18% + 6px),transparent calc(18% + 6px)),
+ linear-gradient(transparent calc(82% - 6px),var(--bl) calc(82% - 6px) calc(82% + 6px),transparent calc(82% + 6px))}
 h1,h2,h3,.cond{font-family:"Saira Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;letter-spacing:.01em;margin:0}
-header{background:var(--board);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:6px solid var(--red)}
-header h1{font-size:34px}header small{color:#9fb3c8;font-size:13px}
+header{background:var(--navy);color:#fff;padding:14px max(5vw,16px) 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+ box-shadow:0 4px 0 #fff,0 10px 0 var(--red),0 14px 0 #fff,0 16px 18px -6px rgba(0,0,0,.25);margin-bottom:16px}
+header svg{width:44px;height:44px;flex:none}
+header h1{font-family:Graduate,"Saira Condensed",serif;font-weight:400;font-size:34px;letter-spacing:.02em;text-shadow:2px 2px 0 var(--red)}
+header small{color:#c9d6e3;font-size:13px}
 main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
-.card{background:var(--ice);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px);box-shadow:0 10px 30px -18px rgba(11,35,64,.5)}
-.board{background:var(--board);color:#fff;border-radius:16px 16px 0 0;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.led{font-family:"Share Tech Mono",monospace;font-size:44px;color:var(--led);text-shadow:0 0 12px rgba(255,75,62,.55);line-height:1}
+.card{background:var(--ice);border:3px solid light-dark(#dce7ee,#1c3558);border-bottom:12px solid var(--kick);border-radius:30px;padding:clamp(18px,4vw,30px);
+ box-shadow:inset 0 5px 0 light-dark(rgba(214,236,248,.9),rgba(255,255,255,.06)),0 14px 30px -18px rgba(11,35,64,.55)}
+.board{background:#0a1220 radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px) 0 0/6px 6px;color:#fff;border:4px solid #1b2b44;border-bottom:0;border-radius:22px 22px 0 0;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.board .cond{color:#ffd76a;text-transform:none}
+.led{font-family:"Share Tech Mono",monospace;font-size:44px;color:var(--led);text-shadow:0 0 12px rgba(255,75,62,.6);line-height:1}
 .led.low{animation:blink .5s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.led.low{animation:none}}
-.pucks{display:flex;gap:8px}.pk{width:16px;height:16px;border-radius:50%;border:2px solid #5d7590}
-.pk.on{border-color:#fff;background:#fff}.pk.s1{background:var(--t1);border-color:var(--t1)}.pk.s2{background:var(--t2);border-color:var(--t2)}.pk.s3{background:var(--t3);border-color:var(--t3)}.pk.s0{background:#53657a;border-color:#53657a}.pk.sd{background:#c8874f;border-color:#fff}
+.pucks{display:flex;gap:10px;padding-bottom:3px}.pk{width:26px;height:14px;border-radius:50%;background:#2a3446;box-shadow:0 3px 0 #05080e,inset 0 1px 0 rgba(255,255,255,.18)}
+.pk.on{background:#fff;box-shadow:0 3px 0 #9fb3c8,0 0 10px rgba(255,255,255,.6)}.pk.s1{background:var(--t1)}.pk.s2{background:var(--t2)}.pk.s3{background:var(--t3)}.pk.s0{background:#53657a}.pk.sd{background:var(--led);box-shadow:0 3px 0 #7a1015,0 0 10px rgba(255,75,62,.8)}
 .meta{font-size:13px;color:#9fb3c8}
-.play{border-radius:0 0 16px 16px;border-top:0}
+.play{border-radius:0 0 30px 30px;border-top:0}
 .prompt{font-size:clamp(28px,5vw,40px);text-wrap:balance;margin:4px 0 18px}
 .tbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}.tbar i{display:block;height:100%;background:var(--blue);transition:width .1s linear}
 .field{position:relative}
-input[type=text]{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input[type=text]{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 input:focus{outline:none;border-color:var(--blue)}
-.ac{list-style:none;margin:6px 0 0;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--ice);position:absolute;left:0;right:0;z-index:5;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.ac{list-style:none;margin:6px 0 0;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--ice);position:absolute;left:0;right:0;z-index:5;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
 .ac li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center}
 .ac li.sel,.ac li:hover{background:color-mix(in srgb,var(--blue) 14%,transparent)}
 .ac span{color:var(--mute);font-size:13px;white-space:nowrap}
 .note{font-size:14px;color:var(--mute);margin-top:10px}.warn{color:var(--red);font-weight:600}
-button{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button{font:700 16px "Saira Condensed",Inter,sans-serif;letter-spacing:.03em;font-size:18px;min-height:44px;padding:9px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 3px 0 #8e1219}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #8e1219}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 button:focus-visible,input:focus-visible,.ac li:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .reveal{margin-top:16px}
-.big{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:clamp(44px,9vw,64px);line-height:1}
+.big{font-family:Graduate,"Saira Condensed",serif;font-size:clamp(44px,9vw,64px);line-height:1}
 .verdict{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.lamp{width:34px;height:34px;border-radius:50% 50% 8px 8px;background:#5a1013;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35);flex:none}
+.lamp.on{background:radial-gradient(circle at 50% 40%,#ffb3a8,var(--led) 45%,#a3141b);animation:lamp .7s ease-in-out 4;box-shadow:0 0 22px 6px rgba(255,75,62,.55)}
+@keyframes lamp{50%{box-shadow:0 0 4px 1px rgba(255,75,62,.3);filter:brightness(.7)}}
+@media (prefers-reduced-motion:reduce){.led.low,.lamp.on{animation:none}}
 .chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#fff}
-.c1{background:var(--t1)}.c2{background:var(--t2)}.c3{background:var(--t3)}.c0{background:var(--t0)}.cd{background:var(--deep)}
+.c1{background:var(--t1)}.c2{background:var(--t2)}.c3{background:var(--t3)}.c0{background:var(--t0)}.cd{background:var(--red)}
 .gpbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px;margin:12px 0}
-.gpbar b{font-weight:600}.track{height:10px;background:var(--line);border-radius:5px;position:relative;align-self:center}
-.track i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--ink)}
+.gpbar b{font-weight:600}.track{height:10px;background:linear-gradient(90deg,var(--bl),var(--line));border-radius:5px;position:relative;align-self:center}
+.track i{position:absolute;top:-3px;width:16px;height:16px;margin-left:-6px;border-radius:50%;background:#111;box-shadow:0 2px 0 #000}
 h3{font-size:22px;margin:18px 0 6px}
 ul.list{margin:0;padding:0;list-style:none}ul.list li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
 ul.list li span{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:16px 0}
-.pz{background:var(--ice);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink);min-height:84px}
-.pz.cur{border-color:var(--red)}.pz.today{border-color:var(--red);min-height:96px}.pz.today b{font-size:32px}.pz b{font-family:"Saira Condensed",sans-serif;font-size:24px;display:block}.pz span{font-size:13px;color:var(--mute)}
-ol.rules{padding-left:20px;margin:10px 0}ol.rules li{margin:4px 0}
+.def{border-left:6px solid var(--red);background:light-dark(#f6f9fb,#0b1b30);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.def b{font-family:Graduate,serif;font-weight:400}.def i{color:var(--mute)}
+.grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:16px 0}
+.pz{position:relative;display:flex;align-items:stretch;gap:0;padding:0;background:light-dark(#fffdf6,#13263f);border:2px solid var(--line);border-radius:12px;text-align:left;color:var(--ink);min-height:84px;box-shadow:none;font:inherit;overflow:hidden}
+.pz b{font-family:Graduate,serif;font-weight:400;font-size:22px;display:flex;align-items:center;justify-content:center;min-width:64px;padding:8px;background:var(--navy);color:#fff;border-right:2px dashed light-dark(#fffdf6,#13263f)}
+.pz span{font:14px/1.35 Inter,sans-serif;color:var(--mute);padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.pz span em{font:800 20px "Saira Condensed",sans-serif;font-style:normal;color:var(--ink)}
+.pz.today{border-color:var(--red);min-height:104px}.pz.today b{background:var(--red);font-size:30px;min-width:96px}
+.pz:active{transform:none;box-shadow:none}
+ol.rules{padding-left:20px;margin:10px 0}ol.rules li{margin:5px 0}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:800 15px "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 pre.share{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px;font:15px/1.5 Inter,sans-serif;white-space:pre-wrap}
-.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin:6px 0 4px}.seg button{background:transparent;color:var(--ink);padding:8px 18px}.seg button[aria-pressed=true]{background:var(--board);color:#fff}.noclock{font:600 14px Inter,sans-serif;color:#9fb3c8;border:1px solid #5d7590;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin:6px 0 4px}.seg button{background:transparent;color:var(--ink);padding:6px 18px;box-shadow:none}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.noclock{font:600 14px Inter,sans-serif;color:#9fb3c8;border:1px solid #5d7590;border-radius:999px;padding:6px 12px;white-space:nowrap}
 .foot{font-size:13px;color:var(--mute);margin-top:22px}
-@media(max-width:600px){header h1{font-size:28px}.led{font-size:36px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:600px){header h1{font-size:26px}header svg{width:36px;height:36px}.led{font-size:36px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><h1>Cup of Coffee</h1><small>Daily NHL trivia</small></header>
-<main id="app"><div class="card">Loading the locker room…</div></main>
+<header><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke-linecap="round"><path d="M9 6 L30 33" stroke="#c9d6e3" stroke-width="4"/><path d="M30 33 L40 34" stroke="#c9d6e3" stroke-width="5"/><path d="M39 6 L18 33" stroke="#fff" stroke-width="4"/><path d="M18 33 L8 34" stroke="#fff" stroke-width="5"/></g><ellipse cx="24" cy="40" rx="9" ry="4" fill="#000"/><ellipse cx="24" cy="38" rx="9" ry="4" fill="#2a3446"/></svg><h1>Cup of Coffee</h1><small>Daily NHL trivia</small></header>
+<main id="app"><div class="card">Flooding the ice…</div></main>
 <script>
 {
 const SECS=45, BONUS=25;
@@ -87,8 +110,8 @@ const yrs=p=>p[2]===p[3]?`${p[3]-1}–${String(p[3]).slice(2)}`:`${p[2]-1}–${p
 const tag=p=>`${p[1]} · ${yrs(p)}`;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-function tier(sc,deep,st){if(st!=='ok')return 0;if(deep)return 4;if(sc>=75)return 1;if(sc>=40)return 2;return 3}
-const TCLS=['c0','c1','c2','c3','cd'],TPK=['s0','s1','s2','s3','sd'],TEMO=['⬛','🟩','🟨','🟧','☕'],TLBL=['No goal','Barely played','Depth guy','Everybody knows him','Deep cut'];
+function tier(sc,deep,st){if(st==='skip')return 5;if(st!=='ok')return 0;if(deep)return 4;if(sc>=75)return 1;if(sc>=40)return 2;return 3}
+const TCLS=['c0','c1','c2','c3','cd','c0'],TPK=['s0','s1','s2','s3','sd','s0'],TEMO=['⬛','🟩','🟨','🟧','☕','⬜'],TLBL=['No goal','Barely played','Depth guy','Everybody knows him','Deep cut','Passed'];
 function title(t){return t>=500?'Black Ace':t>=350?'Fourth Liner':t>=200?'Call-Up':'Healthy Scratch'}
 
 function scorePrompt(pr,pid){
@@ -103,21 +126,24 @@ function home(){
   stopClock();
   const hard=store.get('coc-mode')==='hard';
   const today=etDate(), avail=DB.puzzles.map((p,i)=>i).filter(i=>DB.puzzles[i].date<=today).reverse();
-  const res=i=>store.get(key(i,hard)), card=(i,big)=>{const p=DB.puzzles[i],r=res(i);return `<button class="pz${big?' today':''}" data-p="${i}"><b>${big?'Today · ':''}#${p.n}</b><span>${esc(fmtDate(p.date))} · ${r?`Played · ${r.total} pts`:'Not played'}</span></button>`};
+  const res=i=>store.get(key(i,hard)), card=(i,big)=>{const p=DB.puzzles[i],r=res(i);return `<button class="pz${big?' today':''}" data-p="${i}"><b>#${p.n}</b><span><em>${big?'Today\'s game':esc(fmtDate(p.date).replace(/, \d{4}$/,''))}</em>${big?esc(fmtDate(p.date))+' · ':''}${r?`Played · ${r.total} pts`:(big?'Puck drops now':'Not played')}</span></button>`};
   const todayI=avail.length&&DB.puzzles[avail[0]].date===today?avail[0]:null;
-  const cards=(todayI!=null?`<div class="grid5" style="grid-template-columns:minmax(0,1fr)">${card(todayI,true)}</div>`:'<p class="note">Today\'s puzzle is on its way. Check back soon.</p>')+
-    (avail.filter(i=>i!==todayI).length?`<h3>Past puzzles</h3><div class="grid5">${avail.filter(i=>i!==todayI).slice(0,30).map(i=>card(i)).join('')}</div>`:'');
-  app.innerHTML=`<div class="card"><h2 style="font-size:40px">Name the guy nobody remembers.</h2>
-  <p>Five prompts. Name an NHL player who fits each one. The <b>fewer career games</b> he played, the more you score.</p>
+  const past=avail.filter(i=>i!==todayI);
+  app.innerHTML=`<div class="card"><h2 style="font-size:clamp(32px,6vw,44px);text-wrap:balance">Name the guy who had a cup of coffee.</h2>
+  <div class="def"><b>cup of coffee</b> <i>(n.)</i> Hockey slang for a short stint: the call-up who played a handful of games and went back down, or the veteran who passed through a team so briefly nobody remembers it.</div>
+  <p>Five prompts a day. For each one, name a player who fits. The <b>shorter his cup of coffee with the team in the prompt</b>, the more you score.</p>
   <div class="seg" role="group" aria-label="Mode"><button data-m="normal" aria-pressed="${!hard}">Normal</button><button data-m="hard" aria-pressed="${hard}">Hard · 45s clock</button></div>
   <p class="note" style="margin-top:4px">${hard?'Hard: 45 seconds per prompt. No time to look anything up.':'Normal: no clock. Take your time.'}</p>
-  <ol class="rules"><li>Pick your answer from the list of every NHL player ever.</li>
-  <li>Points = how deep your player sits in that prompt's pool of valid answers. Deepest answer = 100, the obvious star = 5.</li>
-  <li>Name the single lowest-GP answer possible for a <b>+25 Deep Cut</b> bonus. Max 625.</li>
-  <li>Name changes count as the same team (Mighty Ducks = Ducks, Phoenix = Arizona Coyotes). Relocations don't: the Atlanta Thrashers aren't the Winnipeg Jets.</li>
-  <li>One mulligan per puzzle: your first invalid answer gets a second try${hard?' (the clock keeps running)':''}.</li></ol>
-  ${cards}
-  <p class="foot">A new puzzle every day at midnight Eastern. Career regular-season NHL games from NHL data, updated ${esc(fmtDate(DB.updated))}.</p></div>`;
+  ${todayI!=null?`<div class="grid5" style="grid-template-columns:minmax(0,1fr)">${card(todayI,true)}</div>`:'<p class="note">Today\'s puzzle is on its way. Check back soon.</p>'}
+  <h3>How to play</h3>
+  <ol class="rules"><li>Type a name and pick him from the list of every NHL player ever.</li>
+  <li>You're scored on games he played <b>for the team in the prompt</b>, so a star counts if his stop with that team was just a cup of coffee. Two-team prompts use whichever team he played fewer games for. Prompts with no team use career games.</li>
+  <li>The shortest cup of coffee in the pool of valid answers scores 100. The franchise legend scores 5. Name the single shortest one for a <b>+25 Deep Cut</b> bonus (max 625).</li>
+  <li>Stuck? Hit <b>Pass</b> for 0 points. It doesn't use your mulligan.</li>
+  <li>One mulligan per puzzle: your first wrong answer gets a second try${hard?' (the clock keeps running)':''}.</li>
+  <li>Name changes count as the same team (Mighty Ducks = Ducks, Phoenix = Arizona Coyotes). Relocations don't: the Atlanta Thrashers aren't the Winnipeg Jets.</li></ol>
+  ${past.length?`<h3>Past games</h3><div class="grid5">${past.slice(0,30).map(i=>card(i)).join('')}</div>`:''}
+  <p class="foot">A new puzzle every day at midnight Eastern. NHL stats updated ${esc(fmtDate(DB.updated))}.</p></div>`;
   app.querySelectorAll('.pz').forEach(b=>b.onclick=()=>start(+b.dataset.p,hard));
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{store.set('coc-mode',b.dataset.m);home();const f=app.querySelector(`.seg button[data-m=${b.dataset.m}]`);if(f)f.focus()});
 }
@@ -137,7 +163,9 @@ function prompt(){
   app.innerHTML=`${boardHTML()}<div class="card play"><div class="meta" style="color:var(--mute)">Name a player who…</div>
   <h2 class="prompt">${esc(pr.text)}</h2>${S.hard?'<div class="tbar"><i id="tb" style="width:100%"></i></div>':''}
   <div class="field"><input type="text" id="q" placeholder="Start typing a player's name" autocomplete="off" aria-label="Player name" aria-autocomplete="list"><ul class="ac" id="ac" hidden role="listbox"></ul></div>
-  <div class="note" id="msg">${S.mull?'Mulligan available':'Mulligan used'} · type 3+ letters, then pick from the list</div></div>`;
+  <div class="note" id="msg">${S.mull?'Mulligan available':'Mulligan used'} · type 3+ letters, then pick from the list</div>
+  <div class="row" style="margin-top:14px"><button class="ghost" id="pass">Pass</button></div></div>`;
+  document.getElementById('pass').onclick=()=>{stopClock();acList=[];finishPrompt(null,'skip')};
   const q=document.getElementById('q'); q.focus();
   q.oninput=()=>suggest(q.value); q.onkeydown=e=>{
     if(!acList.length)return;
@@ -186,15 +214,16 @@ function revealView(pr,r,pid,st,t){
   const li=i=>`<li>${esc(P[i][0])} <span>${esc(tag(P[i]))} · ${G(i).toLocaleString()} GP</span></li>`;
   const pos=g=>Math.min(100,100*Math.log1p(g)/Math.log1p(mx));
   let head;
-  if(st==='ok')head=`<div class="verdict"><div class="big">${r.score+r.bonus}</div><div><span class="chip ${TCLS[t]}">${TLBL[t]}</span><div style="margin-top:6px"><b>${esc(P[pid][0])}</b>: ${r.gp.toLocaleString()} career GP. Ranked #${r.rank} deepest of ${r.N} valid answers${r.bonus?` · +${BONUS} Deep Cut bonus`:''}.</div></div></div>
+  if(st==='ok')head=`<div class="verdict">${t===4?'<span class="lamp on" role="img" aria-label="Goal light"></span>':''}<div class="big">${r.score+r.bonus}</div><div><span class="chip ${TCLS[t]}">${TLBL[t]}</span><div style="margin-top:6px"><b>${esc(P[pid][0])}</b>: ${r.gp.toLocaleString()} ${esc(pr.label)}. Ranked #${r.rank} deepest of ${r.N} valid answers${r.bonus?` · +${BONUS} Deep Cut bonus`:''}.</div></div></div>
    <div class="gpbar"><div class="track">${`<i style="left:calc(${pos(r.gp)}% - 2px)"></i>`}</div><b>${r.gp.toLocaleString()} GP</b><span class="meta" style="color:var(--mute)">1 GP</span><span class="meta" style="color:var(--mute);text-align:right">${mx.toLocaleString()} GP</span></div>`;
-  else head=`<div class="verdict"><div class="big">0</div><div><span class="chip c0">${st==='time'?'Time ran out':'No goal'}</span><div style="margin-top:6px">${st==='time'?'The clock hit zero.':`<b>${esc(P[pid][0])}</b> doesn't fit this one.`}</div></div></div>`;
+  else head=`<div class="verdict"><div class="big">0</div><div><span class="chip c0">${st==='time'?'Time ran out':st==='skip'?'Passed':'No goal'}</span><div style="margin-top:6px">${st==='time'?'The clock hit zero.':st==='skip'?'You passed on this one. Here\'s what you could have said.':`<b>${esc(P[pid][0])}</b> doesn't fit this one.`}</div></div></div>`;
   const last=S.r===4;
   app.innerHTML=`${boardHTML()}<div class="card play"><div class="meta" style="color:var(--mute)">${esc(pr.text)}</div>
   <div class="reveal">${head}
+  <p class="note">Ranked by ${esc(pr.label)}.</p>
   <h3>Deepest possible answer${deep.length>1?'s':''}</h3><ul class="list">${deep.slice(0,4).map(li).join('')}${deep.length>4?`<li>…and ${deep.length-4} more tied at ${mn} GP<span></span></li>`:''}</ul>
   <h3>Famous answers you could have named</h3><ul class="list">${stars.map(li).join('')}</ul>
-  <div class="row" style="margin-top:20px"><button id="nx">${last?'See final score':'Next prompt'}</button><span class="note" style="margin:0">${S.mull?'Mulligan still available':'Mulligan used'}</span></div></div></div>`;
+  <div class="row" style="margin-top:20px"><button id="nx">${last?'Final horn':'Next shift'}</button><span class="note" style="margin:0">${S.mull?'Mulligan still available':'Mulligan used'}</span></div></div></div>`;
   const led=document.getElementById('led'); if(led)led.textContent='0:00';
   const nx=document.getElementById('nx'); nx.focus(); nx.onclick=()=>{if(last)final();else{S.r++;prompt()}};
 }
@@ -204,11 +233,11 @@ function final(){
   const emo=S.res.map(r=>TEMO[r.t]).join('');
   const share=`Cup of Coffee #${DB.puzzles[S.pi].n}${S.hard?' (Hard)':''} · ${total}/625\n${emo}\n${title(total)}`;
   store.set(key(S.pi,S.hard),{total,emo});
-  const rows=S.res.map((r,i)=>`<tr><td>${i+1}. ${esc(DB.puzzles[S.pi][i].text)}</td><td>${r.pid!=null?esc(P[r.pid][0]):'-'}</td><td class="n">${r.st==='ok'?DB.puzzles[S.pi][i].g.get(r.pid).toLocaleString():'-'}</td><td class="n"><span class="chip ${TCLS[r.t]}">${r.score+r.bonus}</span></td></tr>`).join('');
+  const rows=S.res.map((r,i)=>`<tr><td>${i+1}. ${esc(DB.puzzles[S.pi][i].text)}</td><td>${r.pid!=null?esc(P[r.pid][0]):(r.st==='skip'?'Passed':'-')}</td><td class="n">${r.st==='ok'?DB.puzzles[S.pi][i].g.get(r.pid).toLocaleString():'-'}</td><td class="n"><span class="chip ${TCLS[r.t]}">${r.score+r.bonus}</span></td></tr>`).join('');
   app.innerHTML=`${boardHTML(String(total))}<div class="card play"><div class="row" style="justify-content:space-between"><div><div class="meta" style="color:var(--mute)">Final score</div><div class="big">${total}<span style="font-size:.45em;color:var(--mute)"> / 625</span></div></div><h2 style="font-size:36px;color:var(--red)">${title(total)}</h2></div>
-  <table class="stack"><thead><tr><th>Prompt</th><th>Your answer</th><th class="n">GP</th><th class="n">Pts</th></tr></thead><tbody>${rows}</tbody></table>
+  <h3>Box score</h3><table class="stack"><thead><tr><th>Prompt</th><th>Your answer</th><th class="n">GP</th><th class="n">Pts</th></tr></thead><tbody>${rows}</tbody></table>
   <pre class="share" id="sh">${esc(share)}</pre>
-  <div class="row"><button id="cp">Copy result</button><button class="ghost" id="hm">Play another puzzle</button><span class="note" id="cpm" style="margin:0"></span></div>
+  <div class="row"><button id="cp">Copy result</button><button class="ghost" id="hm">Back to the rink</button><span class="note" id="cpm" style="margin:0"></span></div>
   <p class="foot">Titles: 500+ Black Ace · 350+ Fourth Liner · 200+ Call-Up · under 200 Healthy Scratch</p></div>`;
   document.getElementById('hm').onclick=home;
   document.getElementById('cp').onclick=async()=>{const m=document.getElementById('cpm');
@@ -218,7 +247,7 @@ function final(){
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('puzzles.json').then(r=>r.json())]).then(([d,z])=>{
   const ix=new Map(d.players.map((p,i)=>[p[0],i]));
   DB={updated:d.updated,players:d.players.map(p=>p.slice(1))};
-  DB.puzzles=z.map(p=>{const a=p.prompts.map(q=>{const valid=[],g=new Map();for(const [id,gp] of q.valid){const i=ix.get(id);if(i!=null){valid.push(i);g.set(i,gp)}}return{text:q.text,valid,g}});a.date=p.date;a.n=p.n;return a});
+  DB.puzzles=z.map(p=>{const a=p.prompts.map(q=>{const valid=[],g=new Map();for(const [id,gp] of q.valid){const i=ix.get(id);if(i!=null){valid.push(i);g.set(i,gp)}}return{text:q.text,label:q.label||'career GP',valid,g}});a.date=p.date;a.n=p.n;return a});
   DB.norm=DB.players.map(p=>norm(p[0]).split(/ +/).filter(Boolean));home()})
  .catch(()=>{app.innerHTML='<div class="card">Couldn\'t load the player data. Try reloading.</div>'});
 }
