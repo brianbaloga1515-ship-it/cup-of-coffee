@@ -14,7 +14,7 @@ last = (today_et() + datetime.timedelta(days=2)).isoformat()     # ready ahead, 
 P.sort(key=lambda p: -p['gp'])
 json.dump({'updated': meta['updated'], 'players': [[p['id'], p['name'], p['pos'], p['from'], p['to'], p['gp']] for p in P]},
           open(os.path.join(SITE, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-json.dump([{'date': p['date'], 'n': p['n'], 'prompts': [{'text': q['text'], 'valid': q['valid']} for q in p['prompts']]}
+json.dump([{'date': p['date'], 'n': p['n'], 'prompts': [{'text': q['text'], 'label': q.get('label', 'career GP'), 'valid': q['valid']} for q in p['prompts']]}
            for p in puzzles if first <= p['date'] <= last],
           open(os.path.join(SITE, 'puzzles.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 shutil.copy(os.path.join(ROOT, 'web', 'index.html'), os.path.join(SITE, 'index.html'))
